@@ -6,17 +6,17 @@
     "Co-Founder @ Codyza",
     "B.S. Computer Science @ SMSU, 2028"
   ],
-  "refreshedAt": "2026-11-29T20:41:16.836Z",
+  "refreshedAt": "2026-11-30T08:41:14.202Z",
   "contributions": {
-    "total": 960,
-    "private": 758,
-    "commits": 163,
-    "pullRequests": 26,
+    "total": 980,
+    "private": 775,
+    "commits": 165,
+    "pullRequests": 27,
     "issues": 1,
     "reviews": 0,
-    "activeDays": 94,
-    "current": 8,
-    "longest": 8
+    "activeDays": 95,
+    "current": 9,
+    "longest": 9
   },
   "followers": 5,
   "publicRepos": 12,
@@ -147,15 +147,15 @@
     }
   ],
   "mergedPullRequests": {
-    "total": 8,
+    "total": 9,
     "repos": [
       {
         "repo": "prashantsubedii/nepaldisaster",
         "stars": 1,
-        "count": 8,
-        "additions": 553,
-        "deletions": 162,
-        "latest": "2026-11-26T05:34:36Z"
+        "count": 9,
+        "additions": 1074,
+        "deletions": 168,
+        "latest": "2026-11-29T22:35:01Z"
       }
     ]
   },
