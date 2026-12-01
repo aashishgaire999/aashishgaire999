@@ -1,6 +1,6 @@
 # Hi, I'm Ashish
 
-I grew up in Nepal, studied electronics engineering at a technical high school in Japan, and now study computer science at Southwest Minnesota State University in Marshall, MN. I graduate in 2028.
+I grew up in Nepal, studied electrical engineering at a technical high school in Japan, and now study computer science at Southwest Minnesota State University in Marshall, MN. I graduate in 2028.
 
 Most of my time goes into [Codyza](https://codyza.com), a community I co-founded in May 2026 where developers join teams, ship real projects and get their work reviewed. I lead the engineering. Building alone gets lonely, and it turns out a lot of people felt the same: [39 members and 47 shipped projects so far](https://codyza.com/numbers). The code is private, so I wrote up [how it's built](https://github.com/aashishgaire999/codyza-case-study).
 
