@@ -1,21 +1,18 @@
-# Hi, I'm Ashish 👋
-CS student at Southwest Minnesota State University (2028) and co-founder of **[Codyza](https://codyza.com)**. I ship full-stack AI products and care about the security details.
+# Hi, I'm Ashish
 
-Looking for a **Summer 2027 software engineering internship**. [ashishgaire.com](https://ashishgaire.com) · [LinkedIn](https://linkedin.com/in/ashishgaire) · gaireashish64@gmail.com
+I study computer science at Southwest Minnesota State University in Marshall, MN, and I graduate in 2028.
 
-## Building now: Codyza
-A live developer community: 39 members and 47 projects shipped since May 2026. [codyza.com](https://codyza.com) · **[Read the case study](https://github.com/aashishgaire999/codyza-case-study)** (code is private)
-- Gemini first-pass code review on every project, then a human approves before XP is awarded
-- Server-only database access, admin two-factor sign-in and an audit log nobody can edit
-- Next.js 16, TypeScript, Supabase, Vercel, with unit and end-to-end tests on every pull request
+Most of my time goes into [Codyza](https://codyza.com), a community I co-founded in May 2026 where developers join teams, ship real projects and get their work reviewed. I lead the engineering. Building alone gets lonely, and it turns out a lot of people felt the same: [39 members and 47 shipped projects so far](https://codyza.com/numbers). The code is private, so I wrote up [how it's built](https://github.com/aashishgaire999/codyza-case-study).
 
-## Selected work
-| Project | What it is | Stack |
-|---|---|---|
-| **[Foresight](https://github.com/aashishgaire999/skillspulse-backend)** 🥉 | Workforce skill-gap planner, 3rd place at Southwest MN Hacks · [Live](https://skillspulse-backend.vercel.app) | FastAPI, Gemini |
-| **[AI Project Reviewer](https://github.com/aashishgaire999/ai-project-reviewer)** | Honest AI code review grounded in a repo's real source · [Live](https://ai-project-reviewer-wine.vercel.app) | Next.js, Gemini |
-| **[safe-url](https://github.com/aashishgaire999/safe-url)** | Zero-dependency SSRF protection for Node servers | Node.js |
-| **[Subentra](https://github.com/aashishgaire999/subentra)** | Contract renewal and spend forecasting, built at Hack the Gap · [Live](https://subentra.vercel.app) | Next.js, TypeScript |
+Other things I've built:
+- [Foresight](https://github.com/aashishgaire999/skillspulse-backend) shows which skills in a company depend on one person. It took 3rd place at Southwest MN Hacks 2026.
+- [AI Project Reviewer](https://github.com/aashishgaire999/ai-project-reviewer) reads a repo's actual code before it scores it, because the AI reviews I tried were too polite.
+- [safe-url](https://github.com/aashishgaire999/safe-url) stops a server from being tricked into fetching private addresses. I pulled it out of Codyza's review pipeline.
+- [Subentra](https://github.com/aashishgaire999/subentra) warns a finance team before a contract renews itself. I built it at Hack the Gap in Minneapolis.
+
+I also look after the website for the Marshall Area YMCA.
+
+I'm looking for a Summer 2027 software engineering internship. Email me at gaireashish64@gmail.com, or find me at [ashishgaire.com](https://ashishgaire.com) and on [LinkedIn](https://linkedin.com/in/ashishgaire).
 
 <details><summary>GitHub activity</summary>
 
