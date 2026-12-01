@@ -4,10 +4,10 @@ CS student at Southwest Minnesota State University (2028) and co-founder of **[C
 Looking for a **Summer 2027 software engineering internship**. [ashishgaire.com](https://ashishgaire.com) · [LinkedIn](https://linkedin.com/in/ashishgaire) · gaireashish64@gmail.com
 
 ## Building now: Codyza
-A live developer community with AI-reviewed projects, ranks and bounties. [codyza.com](https://codyza.com) · code is private
-- Gemini-scored project reviews that award XP automatically
-- 8-tier ranks, leaderboard, streaks, project groups and bounties
-- Next.js 16, TypeScript, Supabase (row-level security), Vercel
+A live developer community: 39 members and 47 projects shipped since May 2026. [codyza.com](https://codyza.com) · **[Read the case study](CODYZA.md)** (code is private)
+- Gemini first-pass code review on every project, then a human approves before XP is awarded
+- Server-only database access, admin two-factor sign-in and an audit log nobody can edit
+- Next.js 16, TypeScript, Supabase, Vercel, with unit and end-to-end tests on every pull request
 
 ## Selected work
 | Project | What it is | Stack |
