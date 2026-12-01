@@ -5,7 +5,7 @@ I grew up in Nepal, studied electrical engineering at a technical high school in
 Most of my time goes into [Codyza](https://codyza.com), a community I co-founded in May 2026 where developers join teams, ship real projects and get their work reviewed. I lead the engineering. Building alone gets lonely, and it turns out a lot of people felt the same: [39 members and 47 shipped projects so far](https://codyza.com/numbers). The code is private, so I wrote up [how it's built](https://github.com/aashishgaire999/codyza-case-study).
 
 Other things I've built:
-- [Foresight](https://github.com/aashishgaire999/skillspulse-backend) shows which skills in a company depend on one person. It took 3rd place at Southwest MN Hacks 2026.
+- [Foresight](https://github.com/aashishgaire999/Foresight) shows which skills in a company depend on one person. It took 3rd place at Southwest MN Hacks 2026.
 - [AI Project Reviewer](https://github.com/aashishgaire999/ai-project-reviewer) reads a repo's actual code before it scores it, because the AI reviews I tried were too polite.
 - [safe-url](https://github.com/aashishgaire999/safe-url) stops a server from being tricked into fetching private addresses. I pulled it out of Codyza's review pipeline.
 - [Subentra](https://github.com/aashishgaire999/subentra) warns a finance team before a contract renews itself. I built it at Hack the Gap in Minneapolis.
