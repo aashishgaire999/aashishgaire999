@@ -6,156 +6,171 @@
     "Co-Founder @ Codyza",
     "B.S. Computer Science @ SMSU, 2028"
   ],
-  "refreshedAt": "2026-12-01T02:33:40.010Z",
+  "refreshedAt": "2026-12-02T03:01:42.273Z",
   "contributions": {
-    "total": 1006,
-    "private": 776,
-    "commits": 182,
-    "pullRequests": 35,
+    "total": 1126,
+    "private": 797,
+    "commits": 276,
+    "pullRequests": 41,
     "issues": 1,
     "reviews": 0,
-    "activeDays": 95,
-    "current": 9,
-    "longest": 9
+    "activeDays": 97,
+    "current": 11,
+    "longest": 11
   },
   "followers": 5,
-  "publicRepos": 12,
-  "stars": 4,
+  "publicRepos": 11,
+  "stars": 0,
   "languages": [
     {
       "name": "HTML",
       "color": "#e34c26",
-      "pct": 47.3694378104527
+      "pct": 44.044796371720224
     },
     {
       "name": "TypeScript",
       "color": "#3178c6",
-      "pct": 22.930295193179962
+      "pct": 29.546475909219012
     },
     {
       "name": "Python",
       "color": "#3572A5",
-      "pct": 12.9387389432353
-    },
-    {
-      "name": "Java",
-      "color": "#b07219",
-      "pct": 6.223824576061767
-    },
-    {
-      "name": "JavaScript",
-      "color": "#f1e05a",
-      "pct": 5.5860759422347686
+      "pct": 17.491020159890663
     },
     {
       "name": "CSS",
       "color": "#663399",
-      "pct": 4.831129023559591
+      "pct": 4.8217470454394595
+    },
+    {
+      "name": "JavaScript",
+      "color": "#f1e05a",
+      "pct": 3.933066594994793
     },
     {
       "name": "Mermaid",
       "color": "#ff3670",
-      "pct": 0.10448033910229011
+      "pct": 0.1412400177148497
     },
     {
       "name": "Shell",
       "color": "#89e051",
-      "pct": 0.016018172173617666
+      "pct": 0.021653901020997755
     }
   ],
   "topRepos": [
-    {
-      "name": "Quiz-game",
-      "description": "",
-      "stars": 2,
-      "forks": 0,
-      "pushedAt": "2026-05-03T03:32:00Z",
-      "languages": [
-        {
-          "name": "CSS",
-          "color": "#663399",
-          "pct": 45.30896482825493
-        },
-        {
-          "name": "JavaScript",
-          "color": "#f1e05a",
-          "pct": 42.84958716539829
-        },
-        {
-          "name": "HTML",
-          "color": "#e34c26",
-          "pct": 11.841448006346782
-        }
-      ]
-    },
-    {
-      "name": "foodtruth",
-      "description": "",
-      "stars": 1,
-      "forks": 0,
-      "pushedAt": "2026-05-03T03:43:41Z",
-      "languages": [
-        {
-          "name": "HTML",
-          "color": "#e34c26",
-          "pct": 90.5876303212406
-        },
-        {
-          "name": "JavaScript",
-          "color": "#f1e05a",
-          "pct": 9.412369678759402
-        }
-      ]
-    },
-    {
-      "name": "TASK-MANAGEMENT",
-      "description": "",
-      "stars": 1,
-      "forks": 0,
-      "pushedAt": "2026-05-03T00:57:02Z",
-      "languages": [
-        {
-          "name": "Java",
-          "color": "#b07219",
-          "pct": 100
-        }
-      ]
-    },
     {
       "name": "ai-project-reviewer",
       "description": "Paste a public GitHub repo, get an honest AI code review grounded in what's actually in it. Next.js 16 + Gemini.",
       "stars": 0,
       "forks": 0,
-      "pushedAt": "2026-11-25T23:14:18Z",
+      "pushedAt": "2026-12-02T02:12:03Z",
       "languages": [
         {
           "name": "TypeScript",
           "color": "#3178c6",
-          "pct": 98.72105904508696
+          "pct": 98.78859772098207
         },
         {
           "name": "CSS",
           "color": "#663399",
-          "pct": 1.0557217237177356
+          "pct": 0.9699605785015037
         },
         {
           "name": "JavaScript",
           "color": "#f1e05a",
-          "pct": 0.223219231195303
+          "pct": 0.24144170051643363
+        }
+      ]
+    },
+    {
+      "name": "subentra",
+      "description": "Tracks contracts and subscriptions and warns before one renews itself. Built at Hack the Gap 2026.",
+      "stars": 0,
+      "forks": 0,
+      "pushedAt": "2026-12-01T16:45:51Z",
+      "languages": [
+        {
+          "name": "TypeScript",
+          "color": "#3178c6",
+          "pct": 97.94270809415784
+        },
+        {
+          "name": "CSS",
+          "color": "#663399",
+          "pct": 1.6302201486026027
+        },
+        {
+          "name": "JavaScript",
+          "color": "#f1e05a",
+          "pct": 0.42707175723955515
+        }
+      ]
+    },
+    {
+      "name": "farmfix",
+      "description": "Tracks repairs and maintenance for farm equipment. Flask and SQLite, built as a team for a database course.",
+      "stars": 0,
+      "forks": 0,
+      "pushedAt": "2026-12-01T16:45:49Z",
+      "languages": [
+        {
+          "name": "HTML",
+          "color": "#e34c26",
+          "pct": 52.67844968639215
+        },
+        {
+          "name": "Python",
+          "color": "#3572A5",
+          "pct": 39.18649440959913
+        },
+        {
+          "name": "CSS",
+          "color": "#663399",
+          "pct": 7.58198118352877
+        },
+        {
+          "name": "Mermaid",
+          "color": "#ff3670",
+          "pct": 0.5530747204799563
+        }
+      ]
+    },
+    {
+      "name": "Foresight",
+      "description": "Shows which skills in a company depend on one person. 3rd place at Southwest MN Hacks 2026.",
+      "stars": 0,
+      "forks": 0,
+      "pushedAt": "2026-12-01T16:45:47Z",
+      "languages": [
+        {
+          "name": "HTML",
+          "color": "#e34c26",
+          "pct": 72.12989563256845
+        },
+        {
+          "name": "Python",
+          "color": "#3572A5",
+          "pct": 27.789697403137893
+        },
+        {
+          "name": "Shell",
+          "color": "#89e051",
+          "pct": 0.08040696429365109
         }
       ]
     }
   ],
   "mergedPullRequests": {
-    "total": 17,
+    "total": 19,
     "repos": [
       {
         "repo": "prashantsubedii/nepaldisaster",
         "stars": 1,
-        "count": 17,
-        "additions": 4068,
-        "deletions": 1474,
-        "latest": "2026-11-30T23:52:56Z"
+        "count": 19,
+        "additions": 4849,
+        "deletions": 4770,
+        "latest": "2026-12-01T16:40:39Z"
       }
     ]
   },
