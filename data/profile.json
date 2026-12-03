@@ -6,17 +6,17 @@
     "Co-Founder @ Codyza",
     "B.S. Computer Science @ SMSU, 2028"
   ],
-  "refreshedAt": "2026-12-02T03:01:42.273Z",
+  "refreshedAt": "2026-12-03T07:47:57.059Z",
   "contributions": {
-    "total": 1126,
-    "private": 797,
-    "commits": 276,
-    "pullRequests": 41,
+    "total": 1168,
+    "private": 806,
+    "commits": 301,
+    "pullRequests": 49,
     "issues": 1,
     "reviews": 0,
-    "activeDays": 97,
-    "current": 11,
-    "longest": 11
+    "activeDays": 98,
+    "current": 12,
+    "longest": 12
   },
   "followers": 5,
   "publicRepos": 11,
@@ -25,37 +25,37 @@
     {
       "name": "HTML",
       "color": "#e34c26",
-      "pct": 44.044796371720224
+      "pct": 43.52730154667722
     },
     {
       "name": "TypeScript",
       "color": "#3178c6",
-      "pct": 29.546475909219012
+      "pct": 30.374254378560085
     },
     {
       "name": "Python",
       "color": "#3572A5",
-      "pct": 17.491020159890663
+      "pct": 17.285513195093387
     },
     {
       "name": "CSS",
       "color": "#663399",
-      "pct": 4.8217470454394595
+      "pct": 4.76509496961596
     },
     {
       "name": "JavaScript",
       "color": "#f1e05a",
-      "pct": 3.933066594994793
+      "pct": 3.8868558782444684
     },
     {
       "name": "Mermaid",
       "color": "#ff3670",
-      "pct": 0.1412400177148497
+      "pct": 0.13958054862252925
     },
     {
       "name": "Shell",
       "color": "#89e051",
-      "pct": 0.021653901020997755
+      "pct": 0.021399483186350786
     }
   ],
   "topRepos": [
@@ -64,22 +64,22 @@
       "description": "Paste a public GitHub repo, get an honest AI code review grounded in what's actually in it. Next.js 16 + Gemini.",
       "stars": 0,
       "forks": 0,
-      "pushedAt": "2026-12-02T02:12:03Z",
+      "pushedAt": "2026-12-02T21:49:12Z",
       "languages": [
         {
           "name": "TypeScript",
           "color": "#3178c6",
-          "pct": 98.78859772098207
+          "pct": 98.86302294197031
         },
         {
           "name": "CSS",
           "color": "#663399",
-          "pct": 0.9699605785015037
+          "pct": 0.9103688708951866
         },
         {
           "name": "JavaScript",
           "color": "#f1e05a",
-          "pct": 0.24144170051643363
+          "pct": 0.22660818713450293
         }
       ]
     },
@@ -162,15 +162,15 @@
     }
   ],
   "mergedPullRequests": {
-    "total": 19,
+    "total": 26,
     "repos": [
       {
         "repo": "prashantsubedii/nepaldisaster",
         "stars": 1,
-        "count": 19,
-        "additions": 4849,
-        "deletions": 4770,
-        "latest": "2026-12-01T16:40:39Z"
+        "count": 26,
+        "additions": 6991,
+        "deletions": 6486,
+        "latest": "2026-12-03T07:22:05Z"
       }
     ]
   },
