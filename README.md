@@ -1,4 +1,4 @@
-# Hi, I'm Ashish
+# Heyyy, I'm Ashish
 
 I grew up in Nepal, studied electrical engineering at a technical high school in Japan, and now study computer science at Southwest Minnesota State University in Marshall, MN. I graduate in 2028.
 
