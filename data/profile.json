@@ -6,17 +6,17 @@
     "Co-Founder @ Codyza",
     "B.S. Computer Science @ SMSU, 2028"
   ],
-  "refreshedAt": "2026-12-10T23:05:57.450Z",
+  "refreshedAt": "2026-12-11T15:22:44.726Z",
   "contributions": {
-    "total": 1525,
-    "private": 975,
-    "commits": 437,
-    "pullRequests": 101,
+    "total": 1671,
+    "private": 1042,
+    "commits": 499,
+    "pullRequests": 118,
     "issues": 1,
     "reviews": 0,
-    "activeDays": 105,
-    "current": 19,
-    "longest": 19
+    "activeDays": 106,
+    "current": 20,
+    "longest": 20
   },
   "followers": 6,
   "publicRepos": 11,
@@ -59,6 +59,20 @@
     }
   ],
   "topRepos": [
+    {
+      "name": "safe-url",
+      "description": "Stop your server from being tricked into fetching private addresses (SSRF). Zero dependencies.",
+      "stars": 0,
+      "forks": 0,
+      "pushedAt": "2026-12-11T06:17:30Z",
+      "languages": [
+        {
+          "name": "JavaScript",
+          "color": "#f1e05a",
+          "pct": 100
+        }
+      ]
+    },
     {
       "name": "ai-project-reviewer",
       "description": "Paste a public GitHub repo, get an honest AI code review grounded in what's actually in it. Next.js 16 + Gemini.",
@@ -135,42 +149,18 @@
           "pct": 0.5530747204799563
         }
       ]
-    },
-    {
-      "name": "Foresight",
-      "description": "Shows which skills in a company depend on one person. 3rd place at Southwest MN Hacks 2026.",
-      "stars": 0,
-      "forks": 0,
-      "pushedAt": "2026-12-01T16:45:47Z",
-      "languages": [
-        {
-          "name": "HTML",
-          "color": "#e34c26",
-          "pct": 72.12989563256845
-        },
-        {
-          "name": "Python",
-          "color": "#3572A5",
-          "pct": 27.789697403137893
-        },
-        {
-          "name": "Shell",
-          "color": "#89e051",
-          "pct": 0.08040696429365109
-        }
-      ]
     }
   ],
   "mergedPullRequests": {
-    "total": 76,
+    "total": 94,
     "repos": [
       {
         "repo": "prashantsubedii/nepaldisaster",
         "stars": 1,
-        "count": 76,
-        "additions": 16451,
-        "deletions": 7530,
-        "latest": "2026-12-10T20:24:43Z"
+        "count": 94,
+        "additions": 34521,
+        "deletions": 9331,
+        "latest": "2026-12-11T12:30:30Z"
       }
     ]
   },
