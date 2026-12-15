@@ -6,12 +6,12 @@
     "Co-Founder @ Codyza",
     "B.S. Computer Science @ SMSU, 2028"
   ],
-  "refreshedAt": "2026-12-15T02:37:38.539Z",
+  "refreshedAt": "2026-12-15T03:25:29.190Z",
   "contributions": {
-    "total": 1889,
-    "private": 1163,
-    "commits": 548,
-    "pullRequests": 166,
+    "total": 1914,
+    "private": 1169,
+    "commits": 560,
+    "pullRequests": 173,
     "issues": 1,
     "reviews": 0,
     "activeDays": 110,
@@ -64,7 +64,7 @@
       "description": "Stop your server from being tricked into fetching private addresses (SSRF). Zero dependencies.",
       "stars": 0,
       "forks": 0,
-      "pushedAt": "2026-12-11T06:17:30Z",
+      "pushedAt": "2026-12-15T02:43:02Z",
       "languages": [
         {
           "name": "JavaScript",
@@ -152,15 +152,15 @@
     }
   ],
   "mergedPullRequests": {
-    "total": 141,
+    "total": 144,
     "repos": [
       {
         "repo": "prashantsubedii/nepaldisaster",
         "stars": 1,
         "count": 100,
-        "additions": 32522,
-        "deletions": 6144,
-        "latest": "2026-12-13T06:14:54Z"
+        "additions": 32442,
+        "deletions": 6350,
+        "latest": "2026-12-15T03:03:27Z"
       }
     ]
   },
