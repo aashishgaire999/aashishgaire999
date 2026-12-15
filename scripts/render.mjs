@@ -3,32 +3,30 @@ import { readFileSync } from "node:fs";
 const W = 1200;
 const M = 48;
 const INNER = W - 2 * M;
-const MONO = "ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace";
-const SERIF = "Georgia, 'Times New Roman', serif";
-const PIXEL = "VT323, " + MONO;
+const MONO = "'DM Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace";
+const SERIF = "'DM Sans', system-ui, sans-serif";
+const DISPLAY = "'DM Serif Display', Georgia, serif";
 
 export const THEMES = {
   dark: {
-    bg: "#0b0d14",
-    dot: "#1a1e2b",
-    fg: "#e6e8f0",
-    muted: "#8a90a6",
-    rule: "#262a3a",
-    accent: "#a78bfa",
+    bg: "#0B1530",
+    fg: "#F4F1EA",
+    muted: "#A9B6D0",
+    rule: "#26345A",
+    accent: "#9DB8EE",
     add: "#4ade80",
     del: "#f87171",
-    heat: ["#161a26", "#3b2f6b", "#5b45a8", "#7c5ce0", "#a78bfa"],
+    heat: ["#16223F", "#274170", "#3F64A6", "#6C93D8", "#B3CBF7"],
   },
   light: {
-    bg: "#fbfbfd",
-    dot: "#e8e8f0",
-    fg: "#12131a",
-    muted: "#5c6070",
-    rule: "#dcdde5",
-    accent: "#6d28d9",
+    bg: "#FFFFFF",
+    fg: "#0F1B2D",
+    muted: "#4A5872",
+    rule: "#DCE3EC",
+    accent: "#1F3A7A",
     add: "#15803d",
     del: "#b91c1c",
-    heat: ["#ececf3", "#d9ccfb", "#b49af5", "#8b5cf6", "#6d28d9"],
+    heat: ["#E3E9F1", "#C4D3EA", "#8FA8D6", "#4E6FB0", "#1F3A7A"],
   },
 };
 
@@ -122,10 +120,10 @@ function sectionHead(y, left, right, t) {
 
 function header(m, t, y) {
   const parts = [
-    text(M, y, "FIG.00 / Public builder profile", { size: 13, fill: t.accent, spacing: 1, upper: true, weight: 600 }),
+    text(M, y, "Public builder profile", { size: 13, fill: t.accent, spacing: 1, upper: true, weight: 600 }),
     text(W - M, y, `@${m.login}`, { size: 13, fill: t.muted, anchor: "end" }),
     `<line x1="${M}" y1="${y + 14}" x2="${W - M}" y2="${y + 14}" stroke="${t.rule}"/>`,
-    text(M - 4, y + 104, m.name.toUpperCase(), { size: 104, fill: t.accent, font: PIXEL }),
+    text(M - 4, y + 104, m.name, { size: 104, fill: t.accent, font: DISPLAY }),
     text(M, y + 146, m.tagline, { size: 26, fill: t.fg, font: SERIF }),
     text(M, y + 176, m.roles.join("  ·  "), { size: 13, fill: t.muted, spacing: 1, upper: true }),
   ];
@@ -139,11 +137,11 @@ function contributions(m, t, y) {
     ? `Includes ${plural(c.private, "private contribution")} GitHub reports without detail`
     : "Public activity only";
   const parts = [
-    sectionHead(y, "FIG.01 / Contributions · last 365 days", null, t),
-    text(M - 8, y + 226, num(c.total), { size: 240, fill: t.accent, font: PIXEL }),
+    sectionHead(y, "Contributions · last 365 days", null, t),
+    text(M - 8, y + 226, num(c.total), { size: 240, fill: t.accent, font: DISPLAY }),
     text(M, y + 292, note, { size: 13, fill: t.muted }),
     `<line x1="${split}" y1="${y + 50}" x2="${split}" y2="${y + 296}" stroke="${t.rule}" stroke-dasharray="3 5"/>`,
-    text(split + 32, y + 28, "FIG.02 / Rhythm", { size: 13, fill: t.accent, spacing: 1, upper: true, weight: 600 }),
+    text(split + 32, y + 28, "Rhythm", { size: 13, fill: t.accent, spacing: 1, upper: true, weight: 600 }),
   ];
   const rows = [
     ["Current streak", plural(c.current, "day")],
@@ -153,7 +151,7 @@ function contributions(m, t, y) {
   rows.forEach(([label, value], i) => {
     const ry = y + 100 + i * 80;
     parts.push(text(split + 32, ry - 26, label, { size: 12, fill: t.muted, spacing: 1, upper: true }));
-    parts.push(text(split + 32, ry + 20, value, { size: 54, fill: t.fg, font: PIXEL }));
+    parts.push(text(split + 32, ry + 20, value, { size: 44, fill: t.fg, font: DISPLAY }));
   });
   return { svg: parts.join(""), height: 316 };
 }
@@ -172,7 +170,7 @@ function statRow(m, t, y) {
   const parts = [`<line x1="${M}" y1="${y}" x2="${W - M}" y2="${y}" stroke="${t.rule}"/>`];
   stats.forEach(([label, value], i) => {
     const x = M + i * cw;
-    parts.push(text(x, y + 64, num(value), { size: 60, fill: t.fg, font: PIXEL }));
+    parts.push(text(x, y + 64, num(value), { size: 60, fill: t.fg, font: DISPLAY }));
     parts.push(text(x, y + 88, i < 4 ? `${label} / 365d` : label, { size: 12, fill: t.muted, spacing: 1, upper: true }));
   });
   return { svg: parts.join(""), height: 112 };
@@ -186,7 +184,7 @@ function calendar(m, t, y) {
   const step = Math.floor((INNER + gap) / weeks.length);
   const cell = step - gap;
   const gridTop = y + 74;
-  const parts = [sectionHead(y, "FIG.03 / Contribution calendar", `${num(m.contributions.total)} in the last year`, t)];
+  const parts = [sectionHead(y, "Contribution calendar", `${num(m.contributions.total)} in the last year`, t)];
   let lastMonth = -1;
   weeks.forEach((w, wi) => {
     const first = w.contributionDays[0];
@@ -224,9 +222,9 @@ function chip(x, y, label, t, { size = 14, font = MONO, charWidth = 0.6, pad = 1
 function featured(m, t, y) {
   const f = m.featured;
   if (!f) return { svg: "", height: 0 };
-  const parts = [sectionHead(y, "FIG.04 / Featured project", "Self-reported · private repo", t)];
-  parts.push(text(M - 2, y + 96, f.name, { size: 72, fill: t.accent, font: PIXEL }));
-  parts.push(text(M + f.name.length * 31 + 24, y + 92, f.url, { size: 16, fill: t.muted }));
+  const parts = [sectionHead(y, "Featured project", "Self-reported · private repo", t)];
+  parts.push(text(M - 2, y + 96, f.name, { size: 72, fill: t.accent, font: DISPLAY }));
+  parts.push(text(M + f.name.length * 37 + 20, y + 92, f.url, { size: 16, fill: t.muted }));
   parts.push(text(M, y + 126, `${f.role} · since ${f.since}`, { size: 13, fill: t.fg, spacing: 1, upper: true }));
   let ly = y + 164;
   for (const line of f.lines) {
@@ -252,20 +250,20 @@ function stack(m, t, y) {
   const parts = [];
   let h = 0;
   if (m.techStack.length) {
-    parts.push(sectionHead(y, "FIG.05 / Tech stack", "Self-reported", t));
+    parts.push(sectionHead(y, "Tech stack", "Self-reported", t));
     const gap = 16;
     const n = m.techStack.length;
     const w = (INNER - gap * (n - 1)) / n;
     m.techStack.forEach((s, i) => {
       const x = M + i * (w + gap);
       parts.push(`<rect x="${x}" y="${y + 52}" width="${w}" height="48" fill="none" stroke="${t.accent}" stroke-width="1.5"/>`);
-      parts.push(text(x + 14, y + 86, s, { size: 34, fill: t.accent, font: PIXEL }));
+      parts.push(text(x + 14, y + 86, s, { size: 34, fill: t.accent, font: DISPLAY }));
     });
     h = 124;
   }
   if (m.languages.length) {
     const ly = y + h;
-    parts.push(sectionHead(ly, "FIG.06 / Languages by code size", `Across ${plural(m.publicRepos, "public repo")} · GitHub Linguist`, t));
+    parts.push(sectionHead(ly, "Languages by code size", `Across ${plural(m.publicRepos, "public repo")} · GitHub Linguist`, t));
     parts.push(langBar(M, ly + 52, INNER, m.languages, t, 14));
     parts.push(langLegend(M, ly + 96, m.languages, t, { columns: 4, colWidth: INNER / 4, limit: 7 }));
     h += 96 + Math.ceil(Math.min(8, m.languages.length + (m.languages.length > 7 ? 1 : 0)) / 4) * 22 + 10;
@@ -292,7 +290,7 @@ function repoCard(r, x, y, width, t) {
 
 function repos(m, t, y) {
   if (!m.topRepos.length) return { svg: "", height: 0 };
-  const parts = [sectionHead(y, "FIG.07 / Top public repositories", "Original work · not forks", t)];
+  const parts = [sectionHead(y, "Top public repositories", "Original work · not forks", t)];
   const gap = 48;
   const cw = (INNER - gap) / 2;
   const rowH = 232;
@@ -307,7 +305,7 @@ function repos(m, t, y) {
 function pullRequests(m, t, y) {
   const prs = m.mergedPullRequests;
   if (!prs.total) return { svg: "", height: 0 };
-  const parts = [sectionHead(y, "FIG.08 / Merged PRs to other projects", `${plural(prs.total, "merged PR")} · all time`, t)];
+  const parts = [sectionHead(y, "Merged PRs to other projects", `${plural(prs.total, "merged PR")} · all time`, t)];
   prs.repos.forEach((r, i) => {
     const ry = y + 60 + i * 86;
     parts.push(`<circle cx="${M + 7}" cy="${ry + 10}" r="6" fill="none" stroke="${t.accent}" stroke-width="2"/>`);
@@ -335,8 +333,17 @@ function footer(m, t, y) {
 
 let fontCache;
 function fontFace() {
-  fontCache ??= readFileSync(new URL("../assets/fonts/VT323-Regular.ttf", import.meta.url)).toString("base64");
-  return `@font-face{font-family:'VT323';src:url(data:font/ttf;base64,${fontCache}) format('truetype');}`;
+  fontCache ??= [
+    ["DM Serif Display", "DMSerifDisplay-subset.woff2"],
+    ["DM Sans", "DMSans-500-subset.woff2"],
+    ["DM Mono", "DMMono-subset.woff2"],
+  ]
+    .map(([family, file]) => {
+      const data = readFileSync(new URL(`../assets/fonts/${file}`, import.meta.url)).toString("base64");
+      return `@font-face{font-family:'${family}';src:url(data:font/woff2;base64,${data}) format('woff2');}`;
+    })
+    .join("");
+  return fontCache;
 }
 
 export function renderProfile(m, themeName, { embedFont = true } = {}) {
@@ -354,11 +361,8 @@ export function renderProfile(m, themeName, { embedFont = true } = {}) {
   const alt = `${m.name}: ${m.contributions.total} public GitHub contributions in the last 365 days.`;
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(alt)}">
 <style>${embedFont ? fontFace() : ""}</style>
-<defs><pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="${t.dot}"/></pattern></defs>
-<rect width="${W}" height="${H}" fill="${t.bg}"/>
-<rect width="${W}" height="${H}" fill="url(#dots)"/>
+<rect x=".5" y=".5" width="${W - 1}" height="${H - 1}" rx="20" fill="${t.bg}" stroke="${t.rule}"/>
 ${body.join("\n")}
-<rect y="${H - 6}" width="${W}" height="6" fill="${t.accent}"/>
 </svg>
 `;
 }

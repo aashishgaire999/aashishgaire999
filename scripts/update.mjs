@@ -2,6 +2,8 @@
 //   GH_TOKEN=... node scripts/update.mjs                 fetch live data and render
 //   node scripts/update.mjs --fixture test/fixture.json  render sample data into preview/
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { fetchWeather, minnesotaDate, renderBanner } from "./banner.mjs";
+import { fetchCodyza, fillNumbers } from "./codyza.mjs";
 import { fetchProfile } from "./github.mjs";
 import { buildModel } from "./model.mjs";
 import { renderProfile } from "./render.mjs";
@@ -29,7 +31,16 @@ mkdirSync(outDir, { recursive: true });
 for (const theme of ["dark", "light"]) {
   writeFileSync(new URL(`profile-${theme}.svg`, outDir), renderProfile(model, theme));
 }
+const weather = fixtureIndex === -1 ? await fetchWeather() : null;
+const banner = { name: model.name, line: config.tagline, route: config.route, date: minnesotaDate(), weather };
+for (const theme of ["dark", "light"]) {
+  for (const size of ["wide", "phone"]) {
+    writeFileSync(new URL(`banner-${size}-${theme}.svg`, outDir), renderBanner({ ...banner, theme, size }));
+  }
+}
 if (fixtureIndex === -1) {
+  const readme = new URL("README.md", root);
+  writeFileSync(readme, fillNumbers(readFileSync(readme, "utf8"), await fetchCodyza()));
   const { calendar, ...summary } = model;
   writeFileSync(new URL("data/profile.json", root), JSON.stringify(summary, null, 2) + "\n");
 }

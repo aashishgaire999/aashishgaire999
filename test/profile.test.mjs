@@ -2,6 +2,8 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import { buildModel, languageTotals, streaks } from "../scripts/model.mjs";
+import { describeWeather, minnesotaDate, renderBanner } from "../scripts/banner.mjs";
+import { fillNumbers, parseCodyza } from "../scripts/codyza.mjs";
 import { heatLevels, renderProfile, wrap } from "../scripts/render.mjs";
 
 const fixture = JSON.parse(readFileSync(new URL("fixture.json", import.meta.url), "utf8"));
@@ -50,7 +52,43 @@ test("render escapes text and omits empty sections", () => {
   const m = buildModel(fixture, { ...config, displayName: "A <b> & C" });
   m.mergedPullRequests = { total: 0, repos: [] };
   const svg = renderProfile(m, "dark", { embedFont: false });
-  assert.match(svg, /A &lt;B&gt; &amp; C/);
-  assert.doesNotMatch(svg, /FIG\.08/);
+  assert.match(svg, /A &lt;b&gt; &amp; C/);
+  assert.doesNotMatch(svg, /Merged PRs to other projects/);
   assert.match(svg, /^<svg [^>]*viewBox="0 0 1200 \d+"/);
+});
+
+test("weather codes pick the right sky", () => {
+  assert.equal(describeWeather(0).sky, "clear");
+  assert.equal(describeWeather(3).sky, "clouds");
+  assert.equal(describeWeather(63).sky, "rain");
+  assert.equal(describeWeather(73).sky, "snow");
+  assert.equal(describeWeather(86).sky, "snow");
+});
+
+test("editions count Minnesota days, not UTC days", () => {
+  assert.equal(minnesotaDate(new Date("2026-12-15T03:00:00Z")).edition, 1);
+  assert.equal(minnesotaDate(new Date("2026-12-15T07:00:00Z")).edition, 2);
+});
+
+test("the banner draws without weather, and only snows when it is snowing", () => {
+  const base = { name: "Ashish Gaire", line: "Line.", route: "A → B", date: minnesotaDate(new Date("2026-12-14T18:00:00Z")) };
+  for (const theme of ["light", "dark"]) {
+    for (const size of ["wide", "phone"]) {
+      const plain = renderBanner({ ...base, weather: null, theme, size });
+      assert.match(plain, /^<svg /);
+      assert.doesNotMatch(plain, /°F|class="f1"|NaN|undefined/);
+      const snowy = renderBanner({ ...base, weather: { tempF: 18, snowOnGround: true, ...describeWeather(73) }, theme, size });
+      assert.match(snowy, /class="f1"/);
+      assert.match(snowy, /18°F and snowing in Minnesota/);
+    }
+  }
+});
+
+test("Codyza numbers are read from the page and only touch their marker", () => {
+  const page = "<span>74<!-- --> builders</span> <i>&middot;</i> <b>68</b> projects shipped";
+  assert.deepEqual(parseCodyza(page), { members: 74, projects: 68 });
+  assert.equal(parseCodyza("<p>down for maintenance</p>"), null);
+  const readme = "a <!-- codyza -->old<!-- /codyza --> b";
+  assert.equal(fillNumbers(readme, { members: 74, projects: 68 }), "a <!-- codyza -->74 members and 68 shipped projects so far<!-- /codyza --> b");
+  assert.equal(fillNumbers(readme, null), readme);
 });
