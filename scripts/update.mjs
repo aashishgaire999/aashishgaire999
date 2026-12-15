@@ -43,5 +43,11 @@ if (fixtureIndex === -1) {
   writeFileSync(readme, fillNumbers(readFileSync(readme, "utf8"), await fetchCodyza()));
   const { calendar, ...summary } = model;
   writeFileSync(new URL("data/profile.json", root), JSON.stringify(summary, null, 2) + "\n");
+  // One [date, count] pair per day. ashishgaire.com draws its contribution graph from this.
+  const days = calendar.flatMap((week) => week.contributionDays.map((d) => [d.date, d.contributionCount]));
+  writeFileSync(
+    new URL("data/calendar.json", root),
+    JSON.stringify({ refreshedAt: model.refreshedAt, total: model.contributions.total, days }) + "\n",
+  );
 }
 console.log(`Rendered ${model.login}: ${model.contributions.total} contributions → ${outDir.pathname}`);
