@@ -1,22 +1,22 @@
 {
   "login": "aashishgaire999",
   "name": "Ashish Gaire",
-  "tagline": "Full-stack developer shipping AI-powered web products.",
+  "tagline": "I build and ship web products end to end.",
   "roles": [
     "Co-Founder @ Codyza",
     "B.S. Computer Science @ SMSU, 2028"
   ],
-  "refreshedAt": "2026-12-14T14:29:18.700Z",
+  "refreshedAt": "2026-12-15T02:32:51.488Z",
   "contributions": {
-    "total": 1872,
-    "private": 1149,
+    "total": 1886,
+    "private": 1163,
     "commits": 546,
     "pullRequests": 165,
     "issues": 1,
     "reviews": 0,
-    "activeDays": 109,
-    "current": 23,
-    "longest": 23
+    "activeDays": 108,
+    "current": 24,
+    "longest": 24
   },
   "followers": 6,
   "publicRepos": 11,
@@ -167,12 +167,12 @@
   "featured": {
     "name": "Codyza",
     "url": "codyza.com",
-    "role": "Co-Founder & Lead Developer",
-    "since": "Jan 2025",
+    "role": "Co-Founder & Lead Engineer",
+    "since": "May 2026",
     "note": "Private repository. Description is self-reported, not live data.",
     "lines": [
-      "Invite-only developer community platform.",
-      "Gemini-scored project reviews that award XP automatically.",
+      "Developer community where people join teams and ship real projects.",
+      "Gemini reviews every project and suggests XP; an admin approves it.",
       "8-tier rank system, leaderboard, streaks, public profiles.",
       "Project groups with roles, open bounties, notifications.",
       "Supabase row-level security and auth guards on every route."
