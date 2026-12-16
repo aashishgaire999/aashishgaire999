@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import { buildModel, languageTotals, streaks } from "../scripts/model.mjs";
-import { describeWeather, minnesotaDate, renderBanner } from "../scripts/banner.mjs";
+import { describeObservation, describeWeather, fetchWeather, latestObservation, minnesotaDate, renderBanner } from "../scripts/banner.mjs";
 import { fillNumbers, parseCodyza } from "../scripts/codyza.mjs";
 import { heatLevels, renderProfile, wrap } from "../scripts/render.mjs";
 
@@ -91,4 +91,38 @@ test("Codyza numbers are read from the page and only touch their marker", () => 
   const readme = "a <!-- codyza -->old<!-- /codyza --> b";
   assert.equal(fillNumbers(readme, { members: 74, projects: 68 }), "a <!-- codyza -->74 members and 68 shipped projects so far<!-- /codyza --> b");
   assert.equal(fillNumbers(readme, null), readme);
+});
+
+const report = (weather, over = {}) => ({
+  timestamp: new Date().toISOString(),
+  temperature: { value: -3 },
+  visibility: { value: 6437 },
+  presentWeather: weather.map((w) => ({ weather: w })),
+  cloudLayers: [{ amount: "OVC" }],
+  ...over,
+});
+
+test("station reports become the right sky", () => {
+  assert.equal(describeObservation(report(["snow", "fog_mist"])).words, "snowing");
+  assert.equal(describeObservation(report(["rain", "thunderstorms"])).words, "stormy");
+  assert.equal(describeObservation(report([])).words, "cloudy");
+  assert.equal(describeObservation(report([], { cloudLayers: [{ amount: "CLR" }] })).words, "clear");
+  assert.equal(describeObservation(report(["fog"], { visibility: { value: 400 } })).words, "foggy");
+});
+
+test("old or blank reports are skipped", () => {
+  const good = report(["snow"]);
+  const old = report([], { timestamp: "2026-01-01T00:00:00Z" });
+  const blank = report([], { temperature: { value: null } });
+  assert.equal(latestObservation([old, blank, good]), good);
+  assert.equal(latestObservation([old, blank]), undefined);
+});
+
+test("stations win over the forecast model, which is only the backup", async (t) => {
+  const model = { current: { temperature_2m: 25.8, weather_code: 3, snow_depth: 0.01 } };
+  let stations = { features: [{ properties: report(["snow"]) }] };
+  t.mock.method(globalThis, "fetch", async (url) => (url.includes("open-meteo") ? Response.json(model) : stations ? Response.json(stations) : new Response("", { status: 503 })));
+  assert.deepEqual(await fetchWeather(), { tempF: 27, snowOnGround: true, sky: "snow", words: "snowing" });
+  stations = null;
+  assert.deepEqual(await fetchWeather(), { tempF: 26, snowOnGround: false, sky: "clouds", words: "cloudy" });
 });

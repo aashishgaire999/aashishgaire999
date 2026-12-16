@@ -40,20 +40,60 @@ export function describeWeather(code) {
   return { sky: "clear", words: "clear" };
 }
 
-// Rounded coordinates, no key. Without an answer the banner simply leaves the weather out.
-export async function fetchWeather() {
+// What nearby airport weather stations measured (US National Weather Service, no key),
+// nearest first. A forecast model can say "cloudy" while it's snowing, so the model only
+// fills in snow depth, and stands in if every station is silent.
+const STATIONS = ["KMML", "KTKC", "KRWF"];
+const MAX_AGE = 90 * 60 * 1000;
+const SNOW = ["snow", "snow_grains", "snow_pellets", "ice_pellets", "ice_crystals"];
+
+export function describeObservation(o) {
+  const seen = o.presentWeather.map((p) => p.weather);
+  const has = (...kinds) => kinds.some((k) => seen.includes(k));
+  if (has("thunderstorms")) return { sky: "rain", words: "stormy" };
+  if (has(...SNOW)) return { sky: "snow", words: "snowing" };
+  if (has("rain", "drizzle")) return { sky: "rain", words: "raining" };
+  if (has("fog", "fog_mist", "freezing_fog") && (o.visibility?.value ?? Infinity) <= 1600) return { sky: "clouds", words: "foggy" };
+  if (o.cloudLayers.some((c) => ["OVC", "BKN", "VV"].includes(c.amount))) return { sky: "clouds", words: "cloudy" };
+  return { sky: "clear", words: "clear" };
+}
+
+/** The newest report that's recent and has a temperature. */
+export function latestObservation(list, now = Date.now()) {
+  return list
+    .filter((o) => o.temperature?.value != null && now - Date.parse(o.timestamp) < MAX_AGE)
+    .sort((a, b) => Date.parse(b.timestamp) - Date.parse(a.timestamp))[0];
+}
+
+async function json(url) {
   try {
-    const res = await fetch(
-      "https://api.open-meteo.com/v1/forecast?latitude=44.4&longitude=-95.8&current=temperature_2m,weather_code,snow_depth&temperature_unit=fahrenheit",
-      { signal: AbortSignal.timeout(8000) },
-    );
-    if (!res.ok) return null;
-    const { current } = await res.json();
-    if (typeof current?.temperature_2m !== "number" || typeof current.weather_code !== "number") return null;
-    return { tempF: Math.round(current.temperature_2m), snowOnGround: (current.snow_depth ?? 0) >= 0.02, ...describeWeather(current.weather_code) };
+    const res = await fetch(url, { headers: { "User-Agent": "ashishgaire.com" }, signal: AbortSignal.timeout(8000) });
+    return res.ok ? await res.json() : null;
   } catch {
     return null;
   }
+}
+
+// Without any answer the banner simply leaves the weather out.
+export async function fetchWeather() {
+  const [model, ...stations] = await Promise.all([
+    json("https://api.open-meteo.com/v1/forecast?latitude=44.4&longitude=-95.8&current=temperature_2m,weather_code,snow_depth&temperature_unit=fahrenheit"),
+    ...STATIONS.map((id) => json(`https://api.weather.gov/stations/${id}/observations?limit=6`)),
+  ]);
+  const current = model?.current;
+  const deepSnow = (current?.snow_depth ?? 0) >= 0.02;
+
+  for (const station of stations) {
+    const o = latestObservation((station?.features ?? []).map((f) => f.properties));
+    if (!o) continue;
+    const seen = describeObservation(o);
+    const tempF = Math.round((o.temperature.value * 9) / 5 + 32);
+    // The depth model lags behind fresh snow, so falling snow below freezing counts too.
+    return { tempF, snowOnGround: deepSnow || (seen.sky === "snow" && tempF <= 32), ...seen };
+  }
+
+  if (typeof current?.temperature_2m !== "number" || typeof current.weather_code !== "number") return null;
+  return { tempF: Math.round(current.temperature_2m), snowOnGround: deepSnow, ...describeWeather(current.weather_code) };
 }
 
 function mulberry32(seed) {
