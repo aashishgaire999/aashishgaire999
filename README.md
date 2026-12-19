@@ -20,7 +20,7 @@ I grew up in Nepal, studied electrical engineering at a technical high school in
 
 ### [Codyza](https://codyza.com)
 
-A community I co-founded in May 2026 where developers join teams, ship real projects and get their work reviewed. I lead the engineering. Building alone gets lonely, and it turns out a lot of people felt the same: <a href="https://codyza.com/numbers"><!-- codyza -->87 members and 70 shipped projects so far<!-- /codyza --></a>.
+A community I co-founded in May 2026 where developers join teams, ship real projects and get their work reviewed. I lead the engineering. Building alone gets lonely, and it turns out a lot of people felt the same: <a href="https://codyza.com/numbers"><!-- codyza -->91 members and 72 shipped projects so far<!-- /codyza --></a>.
 
 [Live](https://codyza.com) · [How it's built](https://github.com/aashishgaire999/codyza-case-study) (the code is private)
 
