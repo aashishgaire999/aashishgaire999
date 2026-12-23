@@ -6,17 +6,17 @@
     "Co-Founder @ Codyza",
     "B.S. Computer Science @ SMSU, 2028"
   ],
-  "refreshedAt": "2026-12-22T23:17:52.598Z",
+  "refreshedAt": "2026-12-23T06:14:37.918Z",
   "contributions": {
-    "total": 2848,
-    "private": 1695,
-    "commits": 951,
-    "pullRequests": 190,
+    "total": 2901,
+    "private": 1729,
+    "commits": 965,
+    "pullRequests": 195,
     "issues": 1,
     "reviews": 0,
-    "activeDays": 117,
-    "current": 31,
-    "longest": 31
+    "activeDays": 118,
+    "current": 32,
+    "longest": 32
   },
   "followers": 6,
   "publicRepos": 11,
@@ -25,40 +25,64 @@
     {
       "name": "HTML",
       "color": "#e34c26",
-      "pct": 43.52730154667722
+      "pct": 42.605396973425634
     },
     {
       "name": "TypeScript",
       "color": "#3178c6",
-      "pct": 30.374254378560085
+      "pct": 31.848921794724706
     },
     {
       "name": "Python",
       "color": "#3572A5",
-      "pct": 17.285513195093387
+      "pct": 16.91940748444031
     },
     {
       "name": "CSS",
       "color": "#663399",
-      "pct": 4.76509496961596
+      "pct": 4.66417066031192
     },
     {
       "name": "JavaScript",
       "color": "#f1e05a",
-      "pct": 3.8868558782444684
+      "pct": 3.8045325987762766
     },
     {
       "name": "Mermaid",
       "color": "#ff3670",
-      "pct": 0.13958054862252925
+      "pct": 0.13662424438266998
     },
     {
       "name": "Shell",
       "color": "#89e051",
-      "pct": 0.021399483186350786
+      "pct": 0.020946243938483305
     }
   ],
   "topRepos": [
+    {
+      "name": "ai-project-reviewer",
+      "description": "Paste a public GitHub repo, get an honest AI code review grounded in what's actually in it. Next.js 16 + Gemini.",
+      "stars": 0,
+      "forks": 0,
+      "pushedAt": "2026-12-23T03:03:53Z",
+      "languages": [
+        {
+          "name": "TypeScript",
+          "color": "#3178c6",
+          "pct": 98.9785918509613
+        },
+        {
+          "name": "CSS",
+          "color": "#663399",
+          "pct": 0.8178337256645215
+        },
+        {
+          "name": "JavaScript",
+          "color": "#f1e05a",
+          "pct": 0.2035744233741829
+        }
+      ]
+    },
     {
       "name": "safe-url",
       "description": "Stop your server from being tricked into fetching private addresses (SSRF). Zero dependencies.",
@@ -70,30 +94,6 @@
           "name": "JavaScript",
           "color": "#f1e05a",
           "pct": 100
-        }
-      ]
-    },
-    {
-      "name": "ai-project-reviewer",
-      "description": "Paste a public GitHub repo, get an honest AI code review grounded in what's actually in it. Next.js 16 + Gemini.",
-      "stars": 0,
-      "forks": 0,
-      "pushedAt": "2026-12-02T21:49:12Z",
-      "languages": [
-        {
-          "name": "TypeScript",
-          "color": "#3178c6",
-          "pct": 98.86302294197031
-        },
-        {
-          "name": "CSS",
-          "color": "#663399",
-          "pct": 0.9103688708951866
-        },
-        {
-          "name": "JavaScript",
-          "color": "#f1e05a",
-          "pct": 0.22660818713450293
         }
       ]
     },
@@ -152,15 +152,15 @@
     }
   ],
   "mergedPullRequests": {
-    "total": 152,
+    "total": 156,
     "repos": [
       {
         "repo": "prashantsubedii/nepaldisaster",
         "stars": 1,
         "count": 100,
-        "additions": 32400,
-        "deletions": 6670,
-        "latest": "2026-12-22T02:40:06Z"
+        "additions": 32654,
+        "deletions": 6115,
+        "latest": "2026-12-23T03:12:15Z"
       }
     ]
   },
